@@ -1,0 +1,125 @@
+import type { AssetRecord } from '../types/asset'
+
+export function createAssetHistory(code: string, name: string) {
+  return [
+  {
+    id: `${code}-created`,
+    type: 'Asset Created' as const,
+    title: 'Asset registered',
+    description: `${name} was added to the asset inventory.`,
+    timestamp: '2026-04-01T09:00:00.000Z',
+    actor: 'Operations',
+  },
+  {
+    id: `${code}-reported`,
+    type: 'Issue Reported' as const,
+    title: 'Issue reported',
+    description: 'A maintenance issue was reported through the issue intake workflow.',
+    timestamp: '2026-05-12T13:30:00.000Z',
+    actor: 'Facility Team',
+  },
+  {
+    id: `${code}-assigned`,
+    type: 'Assigned' as const,
+    title: 'Assigned to technician',
+    description: 'The asset was assigned to a dedicated maintenance technician.',
+    timestamp: '2026-05-13T08:15:00.000Z',
+    actor: 'Operations',
+  },
+  {
+    id: `${code}-inspection`,
+    type: 'Inspection Started' as const,
+    title: 'Inspection started',
+    description: 'Technician began the inspection and gathered observations.',
+    timestamp: '2026-05-13T09:00:00.000Z',
+    actor: 'Technician',
+  },
+  {
+    id: `${code}-maintenance-started`,
+    type: 'Maintenance Started' as const,
+    title: 'Maintenance work initiated',
+    description: 'The repair or maintenance work was launched for the asset.',
+    timestamp: '2026-05-14T10:00:00.000Z',
+    actor: 'Technician',
+  },
+  {
+    id: `${code}-maintenance-completed`,
+    type: 'Maintenance Completed' as const,
+    title: 'Maintenance completed',
+    description: 'The work order was completed and validated successfully.',
+    timestamp: '2026-05-15T15:45:00.000Z',
+    actor: 'Technician',
+  },
+  {
+    id: `${code}-closed`,
+    type: 'Issue Closed' as const,
+    title: 'Issue closed',
+    description: 'The issue was closed after the maintenance work was verified.',
+    timestamp: '2026-05-16T16:00:00.000Z',
+    actor: 'Supervisor',
+  },
+  {
+    id: `${code}-reopened`,
+    type: 'Reopened' as const,
+    title: 'Issue reopened',
+    description: 'The issue was reopened for follow-up after a recheck.',
+    timestamp: '2026-06-02T11:20:00.000Z',
+    actor: 'Supervisor',
+  },
+]
+}
+
+export const mockAssets: AssetRecord[] = [
+  {
+    id: 'asset-1',
+    name: 'HVAC Unit A-12',
+    code: 'AST-1001',
+    category: 'HVAC',
+    location: 'North Wing',
+    assignedTechnician: 'Mina Chen',
+    status: 'Healthy',
+    condition: 'Excellent',
+    purchaseDate: '2022-04-08',
+    installationDate: '2022-05-01',
+    lastService: '2026-06-10',
+    nextService: '2026-08-10',
+    description: 'High-efficiency air handling unit supporting the central climate system.',
+    history: createAssetHistory('AST-1001', 'HVAC Unit A-12'),
+  },
+  {
+    id: 'asset-2',
+    name: 'Generator Pack 3',
+    code: 'AST-1002',
+    category: 'Power',
+    location: 'Basement',
+    assignedTechnician: 'Leo Ortiz',
+    status: 'Needs Attention',
+    condition: 'Good',
+    purchaseDate: '2021-10-15',
+    installationDate: '2021-11-02',
+    lastService: '2026-05-28',
+    nextService: '2026-07-28',
+    description: 'Backup generator used during peak load and contingency events.',
+    history: createAssetHistory('AST-1002', 'Generator Pack 3'),
+  },
+  {
+    id: 'asset-3',
+    name: 'Elevator Controller',
+    code: 'AST-1003',
+    category: 'Safety',
+    location: 'East Tower',
+    assignedTechnician: 'Dara Singh',
+    status: 'Critical',
+    condition: 'Fair',
+    purchaseDate: '2020-09-20',
+    installationDate: '2020-10-05',
+    lastService: '2026-04-22',
+    nextService: '2026-07-15',
+    description: 'Critical safety system controlling elevator motion and diagnostics.',
+    history: createAssetHistory('AST-1003', 'Elevator Controller'),
+  },
+]
+
+export function getMockAssets() {
+  return mockAssets
+}
